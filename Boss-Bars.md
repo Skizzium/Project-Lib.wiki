@@ -1,4 +1,3 @@
-# Boss Bars
 Everyone knows about them, they're something standard and very important in a boss fight.
 Our current implementation of boss bars is based heavily on vanilla. The only two differences are the networking code and the colors / overlays.
 
