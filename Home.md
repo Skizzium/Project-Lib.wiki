@@ -25,7 +25,7 @@ implementation fg.deobf("com.skizzium.projectlib:BossUtilities-<Game Version>:<L
 ```
 For the library version, please refer to the README or to the Curse Forge page (We're using [Sematic Versioning](https://semver.org)).
 
-## Shadowing
+## Shading
 Currently, it doesn't seem to be possible. I tried it myself.
 I suspect this is due to the FMLModType but the PR for that is still not merged.
 I'll update this page if I find out a way to shadow the library.
