@@ -6,7 +6,7 @@ For more examples, check out the vanilla boss bars in the WitherBoss and the End
 You can also check out [Skizzik & Co.](https://github.com/Skizzium/Project-Apple) for more examples.
 
 ## Basic Usage
-You'll need to create a new field in your entity's class that will be basically where you store your boss bar.
+You'll need to create a new field in your entity's class that will store your boss bar.
 You can define the display name, the color and the overlay. Both the color and the overlay need to use the PL_BossBarColor and the PL_BossBarOverlay enums respectively. (This is temporary!)
 ```java
 private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this.getDisplayName(), PL_BossEvent.PL_BossBarColor.WHITE, PL_BossEvent.PL_BossBarOverlay.PROGRESS);
@@ -26,14 +26,15 @@ public void stopSeenByPlayer(ServerPlayer serverPlayer) {
     this.bossBar.removePlayer(serverPlayer);
 }
 ```
-
-## Changing the properties
-You can change your boss bar's properties at any time you want.<br>
-To set the bar's name, you'll need use `PL_ServerBossEvent#setName`. This method takes in a Component but I recommend using a TextComponent.<br>
-To set the bar's style, you'll need to use `PL_ServerBossEvent#setColor`, `PL_ServerBossEvent#setOverlay`. Both of these take in their respectable enums as mentioned earlier.<br>
-To set the bar's additional features, you'll need to use `PL_ServerBossEvent#setDarkenScreen` and `PL_ServerBossEvent#setCreateWorldFog`. The darken screen darkens the sky when the bar is rendered in. This function is utilized by the Wither.<br>
-
-And finally, to set the bar's progress, you need to use `PL_ServerBossEvent#setProgress` and pass it a float value between 0.0F and 1.0F. You can calculate the progress by dividing your boss's current health by it's max health.
+You'll also need to update your boss bar's progress every tick. You can do that by dividing you entity's current health by it's max health.
 ```java
 this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
 ```
+
+## Changing the properties
+You can change your boss bar's properties at any time you want.<br>
+* To set the bar's name, you'll need use `PL_ServerBossEvent#setName`. This method takes in a Component but I recommend using a TextComponent.
+* To set the bar's style, you'll need to use `PL_ServerBossEvent#setColor`, `PL_ServerBossEvent#setOverlay`. Both of these take in their respectable 
+enums as mentioned earlier.
+* To set the bar's additional features, you'll need to use `PL_ServerBossEvent#setDarkenScreen` and `PL_ServerBossEvent#setCreateWorldFog`. The darken screen darkens the sky when the bar is rendered in. This function is utilized by the Wither.
+* And finally, to set the bar's progress, you need to use `PL_ServerBossEvent#setProgress` and pass it a float value between 0.0F and 1.0F.
