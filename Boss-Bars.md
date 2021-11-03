@@ -7,9 +7,10 @@ You can also check out [Skizzik & Co.](https://github.com/Skizzium/Project-Apple
 
 ## Basic Usage
 You'll need to create a new field in your entity's class that will store your boss bar.
-You can define the display name, the color and the overlay. Both the color and the overlay need to use the PL_BossBarColor and the PL_BossBarOverlay enums respectively. (This is temporary!)
+You can define the display name, the color and the overlay. Both the color and the overlay need to use the PL_BossBarColor and the PL_BossBarOverlay enums respectively (This is temporary!). You must also pass your entity.<br>
+You can also use the second constructor which accepts a SoundEvent which will be played and looped at your entity's position until it's out of render distance or gets despawned / killed.
 ```java
-private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this.getDisplayName(), PL_BossEvent.PL_BossBarColor.WHITE, PL_BossEvent.PL_BossBarOverlay.PROGRESS);
+private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this.getDisplayName(), this, SoundEvents.PIGSTEP, PL_BossEvent.PL_BossBarColor.WHITE, PL_BossEvent.PL_BossBarOverlay.PROGRESS);
 ```
 After that, you need to make the boss bar render in and out if the players are near your boss. This is done by using the `Entity#startSeenByPlayer` and the `Entity#stopSeenByPlayer` methods.
 ```java
@@ -34,7 +35,8 @@ this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
 ## Changing the properties
 You can change your boss bar's properties at any time you want.<br>
 * To set the bar's name, you'll need use `PL_ServerBossEvent#setName`. This method takes in a Component but I recommend using a TextComponent.
+* To set the bar's progress, you need to use `PL_ServerBossEvent#setProgress` and pass it a float value between 0.0F and 1.0F.
+* To set the boss music, you need to use `PL_ServerBossEvent#setMusic` and pass it the SoundEvent you want. You can also pass null to stop the music.
 * To set the bar's style, you'll need to use `PL_ServerBossEvent#setColor`, `PL_ServerBossEvent#setOverlay`. Both of these take in their respectable 
 enums as mentioned earlier.
 * To set the bar's additional features, you'll need to use `PL_ServerBossEvent#setDarkenScreen` and `PL_ServerBossEvent#setCreateWorldFog`. The darken screen darkens the sky when the bar is rendered in. This function is utilized by the Wither.
-* And finally, to set the bar's progress, you need to use `PL_ServerBossEvent#setProgress` and pass it a float value between 0.0F and 1.0F.
