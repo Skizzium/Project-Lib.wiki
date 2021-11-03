@@ -10,7 +10,7 @@ You'll need to create a new field in your entity's class that will store your bo
 You can define the display name, the color and the overlay. Both the color and the overlay need to use the PL_BossBarColor and the PL_BossBarOverlay enums respectively (This is temporary!). You must also pass your entity.<br>
 You can also use the second constructor which accepts a SoundEvent which will be played and looped at your entity's position until it's out of render distance or gets despawned / killed.
 ```java
-private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this.getDisplayName(), this, SoundEvents.PIGSTEP, PL_BossEvent.PL_BossBarColor.WHITE, PL_BossEvent.PL_BossBarOverlay.PROGRESS);
+private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this.getDisplayName(), this, PL_BossEvent.PL_BossBarColor.WHITE, PL_BossEvent.PL_BossBarOverlay.PROGRESS);
 ```
 After that, you need to make the boss bar render in and out if the players are near your boss. This is done by using the `Entity#startSeenByPlayer` and the `Entity#stopSeenByPlayer` methods.
 ```java
