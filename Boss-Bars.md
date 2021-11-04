@@ -32,11 +32,17 @@ You'll also need to update your boss bar's progress every tick. You can do that 
 this.bossBar.setProgress(this.getHealth() / this.getMaxHealth());
 ```
 
+## Custom Colors
+Tired of the defaults? Well now you have the whole RGB (HEX in this case) palette available to you!<br>
+You can either pass your HEX when creating the bar instead of passing a value from the color enum
+or instead, you can set it via `PL_ServerBossEvent#setCustomColor`. You can also set it to null to remove the custom coloring.
+If a custom color is not defined, the color from the color enum will be used. If that isn't defined either, the boss bar will fall back to
+the white template bar.
+
 ## Changing the properties
 You can change your boss bar's properties at any time you want.<br>
 * To set the bar's name, you'll need use `PL_ServerBossEvent#setName`. This method takes in a Component but I recommend using a TextComponent.
 * To set the bar's progress, you need to use `PL_ServerBossEvent#setProgress` and pass it a float value between 0.0F and 1.0F.
 * To set the boss music, you need to use `PL_ServerBossEvent#setMusic` and pass it the SoundEvent you want. You can also pass null to stop the music.
-* To set the bar's style, you'll need to use `PL_ServerBossEvent#setColor`, `PL_ServerBossEvent#setOverlay`. Both of these take in their respectable 
-enums as mentioned earlier.
+* To set the bar's style, you'll need to use `PL_ServerBossEvent#setCustomColor`, `PL_ServerBossEvent#setColor`, `PL_ServerBossEvent#setOverlay`.
 * To set the bar's additional features, you'll need to use `PL_ServerBossEvent#setDarkenScreen` and `PL_ServerBossEvent#setCreateWorldFog`. The darken screen darkens the sky when the bar is rendered in. This function is utilized by the Wither.
