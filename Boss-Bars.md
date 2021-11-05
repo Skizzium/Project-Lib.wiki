@@ -7,10 +7,11 @@ You can also check out [Skizzik & Co.](https://github.com/Skizzium/Project-Apple
 
 ## Basic Usage
 You'll need to create a new field in your entity's class that will store your boss bar.
-You can define the display name, the color and the overlay. Both the color and the overlay need to use the PL_BossBarColor and the PL_BossBarOverlay enums respectively (This is temporary!). You must also pass your entity.<br>
-You can also use the second constructor which accepts a SoundEvent which will be played and looped at your entity's position until it's out of render distance or gets despawned / killed.
+You can define the display name and the visual (and audio) properties of your bar. You must also pass your entity.<br>
+The available properties are: Darken Screen, Create World Fog, Music, Custom Color, Color, Overlay.
+You can set these properties by calling their individual methods in a similar fashion to the ItemProperties.
 ```java
-private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this, this.getDisplayName(), PL_BossEvent.PL_BossBarColor.WHITE, PL_BossEvent.PL_BossBarOverlay.PROGRESS);
+private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this, this.getDisplayName(), new PL_BossEvent.BossEventProperties());
 ```
 After that, you need to make the boss bar render in and out if the players are near your boss. This is done by using the `Entity#startSeenByPlayer` and the `Entity#stopSeenByPlayer` methods.
 ```java
@@ -40,9 +41,17 @@ If a custom color is not defined, the color from the color enum will be used. If
 the white template bar.
 
 ## Changing the properties
-You can change your boss bar's properties at any time you want.<br>
-* To set the bar's name, you'll need use `PL_ServerBossEvent#setName`. This method takes in a Component but I recommend using a TextComponent.
-* To set the bar's progress, you need to use `PL_ServerBossEvent#setProgress` and pass it a float value between 0.0F and 1.0F.
-* To set the boss music, you need to use `PL_ServerBossEvent#setMusic` and pass it the SoundEvent you want. You can also pass null to stop the music.
-* To set the bar's style, you'll need to use `PL_ServerBossEvent#setCustomColor`, `PL_ServerBossEvent#setColor`, `PL_ServerBossEvent#setOverlay`.
-* To set the bar's additional features, you'll need to use `PL_ServerBossEvent#setDarkenScreen` and `PL_ServerBossEvent#setCreateWorldFog`. The darken screen darkens the sky when the bar is rendered in. This function is utilized by the Wither.
+You can change your boss bar's properties at any time you want by calling the property's corresponding method.<br>
+Keep in mind `PL_ServerBossEvent#setProgress` needs a float between 0.0F and 1.0F and not a percentage.<br>
+Also, you can pass null in `PL_ServerBossEvent#setMusic` to stop the sound.
+
+## Multi-Bar
+Multi-Bar is a new type of Boss Bar introduced in 1.0.0 Beta #5.
+It was added mainly to be utilized by the Friendly Skizzik and by other Multi-Part entities but it will be expanded soon enough.<br>
+Currently, the Multi-Bar works properly only with 5 Mini-Bars. No more, no less.
+
+### Usage
+To turn a Boss Bar into a Multi-Bar you can simply use the `addMinibar` boss event property or the addMinibar method in PL_ServerBossEvent and pass a new instance of ServerMinibar.
+The Mini-Bar on it's own takes in an entity and `Minibar.MinibarProperties`. The available properties are: `color` (HEX), `color` (`PL_BossEvent_PL_BossEventBarColor`). Same rendering rules as normal `BossEvent`s apply.
+
+You'll also need to manually update the value in a similar fashion to the normal `BossEvent`s
