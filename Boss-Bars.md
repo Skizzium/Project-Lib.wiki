@@ -44,14 +44,3 @@ the white template bar.
 You can change your boss bar's properties at any time you want by calling the property's corresponding method.<br>
 Keep in mind `PL_ServerBossEvent#setProgress` needs a float between 0.0F and 1.0F and not a percentage.<br>
 Also, you can pass null in `PL_ServerBossEvent#setMusic` to stop the sound.
-
-## Multi-Bar
-Multi-Bar is a new type of Boss Bar introduced in 1.0.0 Beta #5.
-It was added mainly to be utilized by the Friendly Skizzik and by other Multi-Part entities but it will be expanded soon enough.<br>
-Currently, the Multi-Bar works properly only with 5 Mini-Bars. No more, no less.
-
-### Usage
-To turn a Boss Bar into a Multi-Bar you can simply use the `addMinibar` boss event property or the addMinibar method in PL_ServerBossEvent and pass a new instance of ServerMinibar.
-The Mini-Bar on it's own takes in an entity and `Minibar.MinibarProperties`. The available properties are: `color` (HEX), `color` (`PL_BossEvent_PL_BossEventBarColor`). Same rendering rules as normal `BossEvent`s apply.
-
-You'll also need to manually update the value in a similar fashion to the normal `BossEvent`s
