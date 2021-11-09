@@ -15,3 +15,7 @@ The example above makes a new pink-ish boss bar with 5 pre-set pink Minibars.
 You can also save these to an array or something for cleaner code.<br>
 
 You can also set the `updateProgressAutomatically` property to false if you want to update the Minibar with said property yourself.
+
+## Credits
+I want to give PlatinPython a giant thank you for helping me out on these bars. He made the rendering math to make them work no matter of how many there are. I annoyed him for 3 days straight and he still put up with me and my stupidity and helped me make these work.<br>
+Love you PlotinPaiton <3
