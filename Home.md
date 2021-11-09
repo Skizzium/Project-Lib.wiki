@@ -1,5 +1,5 @@
 # Welcome to the Boss Utilities developer wiki!
-As the name implies, this is a library providing a lot of boss utilities so developers can do less coding. It allows for boss battle music (synchronized in the future), more customizable boss bars, minions, staging system and boss spawning (similarly to the Wither).
+As the name implies, this is a library providing a lot of boss utilities so developers can do less coding. It allows for boss battle music (synchronized in the future), advanced boss bars, minions, staging system and boss spawning (similarly to the Wither).
 
 This library is mainly utilized and developed for Skizzik & Co. but it will have some additional features that I might not need in that mod.
 If you need code examples and the ones provided, you can just look at [that mod's repo](https://github.com/Skizzium/Project-Apple).
