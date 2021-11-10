@@ -17,7 +17,8 @@ The available properties are: Darken Screen, Create World Fog, Auto Render & Upd
 You can set these properties by calling their individual methods in a similar fashion to the ItemProperties.
 ```java
 private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this, this.getDisplayName(), new PL_BossEvent.BossEventProperties());
-
+```
+```java
 @Override
 public PL_ServerBossEvent getBossBar() {
     return this.bossBar;
