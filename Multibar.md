@@ -6,7 +6,12 @@ The main Boss Bar can also be set to display both the entity's health and the Mi
 
 ## Usage
 To turn a Boss Bar into a Multibar you can simply use the `addMinibar` boss event property or the addMinibar method in PL_ServerBossEvent and pass a new instance of ServerMinibar.
-The Minibar on it's own takes in an entity and `Minibar.MinibarProperties`. The available properties are: `color` (HEX), `color` (`PL_BossEvent_PL_BossEventBarColor`). Same rendering rules as normal `BossEvent`s apply.<br>
+The Minibar on it's own takes in an entity and `Minibar.MinibarProperties`. The available properties are: 
+* Color (HEX)
+* Color (`PL_BossEvent_PL_BossEventBarColor`)
+* Auto-Update
+
+Same rendering rules as normal `BossEvent`s apply.<br>
 Here's an example:
 ```java
 private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this, this.getDisplayName(), new PL_BossEvent.BossEventProperties().customColor(0xFFC0CB).addMinibars(new ServerMinibar(this, new Minibar.MinibarProperties().color(PL_BossEvent.PL_BossBarColor.PINK)), new ServerMinibar(this, new Minibar.MinibarProperties().color(PL_BossEvent.PL_BossBarColor.PINK)), new ServerMinibar(this, new Minibar.MinibarProperties().color(PL_BossEvent.PL_BossBarColor.PINK)), new new ServerMinibar(this, new Minibar.MinibarProperties().color(PL_BossEvent.PL_BossBarColor.PINK)), new new ServerMinibar(this, new Minibar.MinibarProperties().color(PL_BossEvent.PL_BossBarColor.PINK)));
