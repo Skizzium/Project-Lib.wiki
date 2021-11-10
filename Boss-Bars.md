@@ -13,7 +13,16 @@ After that you override the `getBossBar` method provided by `BossEntity` and you
 `BossEntity` will handle rendering and updating for you unless their respective properties are set to false.
 
 You can define the display name and the visual (and audio) properties of your bar. You must also pass your entity.<br>
-The available properties are: Darken Screen, Create World Fog, Auto Render & Update, Combined Health (Whether or not you want the main bar to display it's entity's health combined with all Minibar healths), Music, Custom Color, Color and Overlay.
+The available properties are: 
+* Darken Screen
+* Create World Fog
+* Auto Render & Update
+* Combined Health (Whether or not you want the main bar to display it's entity's health combined with all Minibar healths)
+* Music
+* Custom Color
+* Color 
+* Overlay
+
 You can set these properties by calling their individual methods in a similar fashion to the ItemProperties.
 ```java
 private final PL_ServerBossEvent bossBar = new PL_ServerBossEvent(this, this.getDisplayName(), new PL_BossEvent.BossEventProperties());
