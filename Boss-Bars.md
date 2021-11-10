@@ -28,7 +28,7 @@ public PL_ServerBossEvent getBossBar() {
 ## Custom Colors
 Tired of the defaults? Well now you have the whole RGB (HEX in this case) palette available to you!<br>
 You can either pass your HEX when creating the bar instead of passing a value from the color enum
-or instead, you can set it via `PL_ServerBossEvent#setCustomColor`. You can also set it to null to remove the custom coloring.
+or instead, you can set it via `PL_ServerBossEvent#setColor`. You can also set it to null to remove the custom coloring.
 If a custom color is not defined, the color from the color enum will be used. If that isn't defined either, the boss bar will fall back to
 the white template bar.
 
