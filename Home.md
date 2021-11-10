@@ -6,9 +6,10 @@ If you need code examples and the ones provided, you can just look at [that mod'
 
 ## Important Notice
 Please keep in mind this wiki is temporary and will be moved to https://skizzium.com/ as soon as we have the needed tools.
+The Wiki is also available in our [Guilded](https://guilded.gg/skizzium).
 
 ## Support
-For support related to the library, you can join the [Skizzium Discord Server](https://discord.gg/5rjBEzT9Bm) and ask for help. I'll look at it as soon as possible.
+For support related to the library, you can join the [Skizzium Discord Server](https://discord.gg/5rjBEzT9Bm) or the [Skizzium Guilded](https://guilded.gg/skizzium) and ask for help. I'll look at it as soon as possible.
 
 ## Getting Started / Installation
 To install the library you will need to first add the repo to your build.gradle.
