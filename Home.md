@@ -18,7 +18,7 @@ _Please keep in mind that the repository URL will change soon enough to be a par
 ```groovy
 maven {
     name 'Boss Utilities'
-    url 'https://raw.github.com/Skizzium/Project-Lib/main/mcmodsrepo/'
+    url 'https://raw.github.com/Skizzium/Project-Lib/Forge-{MC Version}/mcmodsrepo/'
 }
 ```
 
